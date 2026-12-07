@@ -150,7 +150,7 @@ func (gdb *GenomeDB) Genomes() ([]*db.Entity, error) {
 	for rows.Next() {
 		var genome db.Entity
 
-		err := rows.Scan(&genome.Id, &genome.PublicId, &genome.Name)
+		err := rows.Scan(&genome.ID, &genome.PublicID, &genome.Name)
 
 		if err != nil {
 			return nil, err
@@ -186,7 +186,7 @@ func (gdb *GenomeDB) Assemblies(genome string) ([]*db.Entity, error) {
 	for rows.Next() {
 		var assembly db.Entity
 
-		err := rows.Scan(&assembly.Id, &assembly.PublicId, &assembly.Name)
+		err := rows.Scan(&assembly.ID, &assembly.PublicID, &assembly.Name)
 
 		if err != nil {
 			return nil, err

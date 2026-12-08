@@ -9,15 +9,15 @@ replace github.com/antonybholmes/go-dna => ../go-dna
 replace github.com/antonybholmes/go-web => ../go-web
 
 require (
-	github.com/antonybholmes/go-dna v0.0.0-20261129060355-a2aed740261e
-	github.com/antonybholmes/go-sys v0.0.0-20261206224317-819a030439bd
-	github.com/antonybholmes/go-web v0.0.0-20261207000443-76aa8e19c83a
+	github.com/antonybholmes/go-dna v0.0.0-20261207185636-ac57d944b301
+	github.com/antonybholmes/go-sys v0.0.0-20261208025225-a63b5efa6c77
+	github.com/antonybholmes/go-web v0.0.0-20261207222455-22530a9e61c3
 	github.com/gin-gonic/gin v1.12.0
 )
 
 require (
 	github.com/bytedance/gopkg v0.1.4 // indirect
-	github.com/bytedance/sonic v1.15.5 // indirect
+	github.com/bytedance/sonic v1.16.0 // indirect
 	github.com/bytedance/sonic/loader v0.5.3 // indirect
 	github.com/cloudwego/base64x v0.1.7 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
@@ -27,6 +27,10 @@ require (
 	github.com/go-playground/validator/v10 v10.30.6 // indirect
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/goccy/go-yaml v1.19.2 // indirect
+	github.com/jackc/pgpassfile v1.0.0 // indirect
+	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
+	github.com/jackc/pgx/v5 v5.13.0 // indirect
+	github.com/jackc/puddle/v2 v2.2.3 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
@@ -48,6 +52,7 @@ require (
 	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
 	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect

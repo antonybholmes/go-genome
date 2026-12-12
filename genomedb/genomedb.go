@@ -482,7 +482,7 @@ func (gdb *GenomeDB) Gtfs() ([]*genome.Annotation, error) {
 // 	}
 // }
 
-func InitCache(path string) *GenomeDB {
+func InitGenomeDB(path string) *GenomeDB {
 	once.Do(func() {
 		//instance = genome.NewGeneDBCache(dir, v2.NewGeneDB)
 		instance = NewGenomeDB(path)

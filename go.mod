@@ -9,9 +9,9 @@ replace github.com/antonybholmes/go-dna => ../go-dna
 replace github.com/antonybholmes/go-web => ../go-web
 
 require (
-	github.com/antonybholmes/go-dna v0.0.0-20261207185636-ac57d944b301
-	github.com/antonybholmes/go-sys v0.0.0-20261208025225-a63b5efa6c77
-	github.com/antonybholmes/go-web v0.0.0-20261207222455-22530a9e61c3
+	github.com/antonybholmes/go-dna v0.0.0-20261208161913-035d92538bc2
+	github.com/antonybholmes/go-sys v0.0.0-20261211224904-e3b6f2e892d9
+	github.com/antonybholmes/go-web v0.0.0-20261211203317-a2c92c74b6f2
 	github.com/gin-gonic/gin v1.12.0
 )
 
@@ -47,14 +47,14 @@ require (
 	github.com/ugorji/go/codec v1.3.2 // indirect
 	github.com/vmihailenco/msgpack/v5 v5.4.1 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
-	go.mongodb.org/mongo-driver/v2 v2.10.1 // indirect
-	golang.org/x/arch v0.33.0 // indirect
-	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf // indirect
-	golang.org/x/net v0.63.0 // indirect
+	go.mongodb.org/mongo-driver/v2 v2.11.0 // indirect
+	golang.org/x/arch v0.34.0 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/exp v0.0.0-20261211212107-2c960c75c82f // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1 // indirect
 )

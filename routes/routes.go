@@ -16,6 +16,7 @@ import (
 	"github.com/antonybholmes/go-sys/collections"
 	"github.com/antonybholmes/go-sys/log"
 	"github.com/antonybholmes/go-web"
+	webquery "github.com/antonybholmes/go-web/query"
 	"github.com/gin-gonic/gin"
 )
 
@@ -98,13 +99,13 @@ func ParseFeatureTypes(c *gin.Context) collections.Set[genome.FeatureType] {
 // param is the name of the URL parameter to use for the assembly or id.
 func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 
-	id, err := web.FormatParam(c.Param(param))
+	id, err := webquery.LowerCaseParam(c, param)
 	if err != nil {
 		return nil, err
 	}
 
 	if id == "" {
-		return nil, errors.New("id cannot be empty")
+		return nil, errors.New(param + " id cannot be empty")
 	}
 
 	id, err = genome.NormalizeAssembly(id)

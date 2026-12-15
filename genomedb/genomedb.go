@@ -13,7 +13,7 @@ import (
 	"github.com/antonybholmes/go-sys"
 	"github.com/antonybholmes/go-sys/db"
 	"github.com/antonybholmes/go-sys/log"
-	"github.com/antonybholmes/go-web"
+	webquery "github.com/antonybholmes/go-web/query"
 )
 
 type (
@@ -170,7 +170,7 @@ func (gdb *GenomeDB) Assemblies(genome string) ([]*db.Entity, error) {
 
 	assemblies := make([]*db.Entity, 0, 10)
 
-	genome, err := web.FormatParam(genome)
+	genome, err := webquery.ValidateLowerCaseValue(genome)
 	if err != nil {
 		return nil, err
 	}

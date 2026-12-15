@@ -1,6 +1,8 @@
 package genome
 
-import "github.com/antonybholmes/go-web"
+import (
+	webquery "github.com/antonybholmes/go-web/query"
+)
 
 type (
 
@@ -22,7 +24,7 @@ type (
 // users can use either name and get the same result
 func NormalizeAssembly(assembly string) (string, error) {
 
-	assembly, err := web.FormatParam(assembly)
+	assembly, err := webquery.ValidateLowerCaseValue(assembly)
 	if err != nil {
 		return "", err
 	}

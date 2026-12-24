@@ -1,4 +1,4 @@
-package genomedb
+package db
 
 import (
 	"database/sql"
@@ -113,33 +113,20 @@ const (
 		ORDER BY a.id DESC`
 )
 
-// func (feature *GenomicFeature) ToLocation() *dna.Location {
-// 	return dna.NewLocation(feature.Chr, feature.Start, feature.End)
-// }
+func Init(path string) {
+	once.Do(func() {
+		dir := filepath.Dir(path)
 
-func NewGenomeDB(dbPath string) *GenomeDB {
-
-	// db, err := sql.Open("sqlite3", path)
-
-	// if err != nil {
-	// 	log.Fatal().Msgf("%s", err)
-	// }
-
-	// defer db.Close()
-
-	log.Debug().Msgf("initialising genome db with %s", dbPath)
-
-	dir := filepath.Dir(dbPath)
-
-	return &GenomeDB{dir: dir, path: dbPath, db: sys.Must(sql.Open(db.Sqlite3DB, dbPath+db.SqliteReadOnlySuffix))}
+		instance = &GenomeDB{dir: dir, path: path, db: sys.Must(sql.Open(db.Sqlite3DB, path+db.SqliteReadOnlySuffix))}
+	})
 
 }
 
-func (gdb *GenomeDB) Genomes() ([]*db.Entity, error) {
+func Genomes() ([]*db.Entity, error) {
 
 	genomes := make([]*db.Entity, 0, 10)
 
-	rows, err := gdb.db.Query(GenomesSQL)
+	rows, err := instance.db.Query(GenomesSQL)
 
 	if err != nil {
 		return nil, err
@@ -166,7 +153,7 @@ func (gdb *GenomeDB) Genomes() ([]*db.Entity, error) {
 	return genomes, nil
 }
 
-func (gdb *GenomeDB) Assemblies(genome string) ([]*db.Entity, error) {
+func Assemblies(genome string) ([]*db.Entity, error) {
 
 	assemblies := make([]*db.Entity, 0, 10)
 
@@ -175,7 +162,7 @@ func (gdb *GenomeDB) Assemblies(genome string) ([]*db.Entity, error) {
 		return nil, err
 	}
 
-	rows, err := gdb.db.Query(AssembliesSql, sql.Named("genome", genome))
+	rows, err := instance.db.Query(AssembliesSql, sql.Named("genome", genome))
 
 	if err != nil {
 		return nil, err
@@ -202,7 +189,7 @@ func (gdb *GenomeDB) Assemblies(genome string) ([]*db.Entity, error) {
 	return assemblies, nil
 }
 
-func (gdb *GenomeDB) Annotation(id string) (*genome.Annotation, error) {
+func Annotation(id string) (*genome.Annotation, error) {
 
 	namedArgs := []any{
 		sql.Named("id", strings.ToLower(id)),
@@ -210,7 +197,7 @@ func (gdb *GenomeDB) Annotation(id string) (*genome.Annotation, error) {
 
 	var annotation genome.Annotation
 
-	err := gdb.db.QueryRow(AnnotationsFromIdSql, namedArgs...).Scan(
+	err := instance.db.QueryRow(AnnotationsFromIdSql, namedArgs...).Scan(
 		&annotation.Id,
 		&annotation.PublicId,
 		&annotation.Genome,
@@ -228,14 +215,14 @@ func (gdb *GenomeDB) Annotation(id string) (*genome.Annotation, error) {
 
 // For a given assembly and type, e.g. gtf, return all the associated
 // annotation dbs
-func (gdb *GenomeDB) Annotations(assembly string, annotationType string) ([]*genome.Annotation, error) {
+func Annotations(assembly string, annotationType string) ([]*genome.Annotation, error) {
 
 	namedArgs := []any{
 		sql.Named("assembly", strings.ToLower(assembly)),
 		sql.Named("type", strings.ToLower(annotationType)),
 	}
 
-	datasetRows, err := gdb.db.Query(AnnotationsByTypeSql, namedArgs...)
+	datasetRows, err := instance.db.Query(AnnotationsByTypeSql, namedArgs...)
 
 	if err != nil {
 		return nil, err
@@ -307,10 +294,10 @@ func (gdb *GenomeDB) Annotations(assembly string, annotationType string) ([]*gen
 // }
 
 // Lookup a db using its public id
-func (gdb *GenomeDB) GtfFromId(id string) (genome.GtfDB, error) {
+func GtfFromId(id string) (genome.GtfDB, error) {
 	//_, ok := cache.cacheMap[assembly]
 
-	annotation, err := gdb.Annotation(id)
+	annotation, err := Annotation(id)
 
 	if err != nil {
 		log.Debug().Msgf("Error loading annotation for id: %s, err: %s", id, err)
@@ -320,9 +307,9 @@ func (gdb *GenomeDB) GtfFromId(id string) (genome.GtfDB, error) {
 	log.Debug().Msgf("Loading GTF for annotation: %s", annotation.PublicId)
 
 	if strings.HasSuffix(annotation.Url, ".db") {
-		return gtfsqlite.NewGtfSqliteDB(gdb.dir, annotation), nil
+		return gtfsqlite.NewGtfSqliteDB(instance.dir, annotation), nil
 	} else if strings.Contains(annotation.Url, "gtf") || strings.HasSuffix(annotation.Url, ".gtf") {
-		return gtftabix.NewGtfTabixDB(gdb.dir, annotation), nil
+		return gtftabix.NewGtfTabixDB(instance.dir, annotation), nil
 	} else {
 		return nil, errors.New("unsupported annotation URL: " + annotation.Url)
 	}
@@ -330,10 +317,10 @@ func (gdb *GenomeDB) GtfFromId(id string) (genome.GtfDB, error) {
 }
 
 // From the genome central db, look for the latest GTF annotation for the given assembly
-func (gdb *GenomeDB) GtfFromAssembly(assembly string) (genome.GtfDB, error) {
+func GtfFromAssembly(assembly string) (genome.GtfDB, error) {
 	//_, ok := cache.cacheMap[assembly]
 
-	annotations, err := gdb.Annotations(assembly, "gtf")
+	annotations, err := Annotations(assembly, "gtf")
 
 	if err != nil {
 		return nil, err
@@ -348,7 +335,7 @@ func (gdb *GenomeDB) GtfFromAssembly(assembly string) (genome.GtfDB, error) {
 
 	//if !ok {
 	//db := NewGeneDB(assembly, filepath.Join(cache.dir, fmt.Sprintf("%s.db", assembly)))
-	db := gtfsqlite.NewGtfSqliteDB(gdb.dir, annotation) //   cache.dbCreator(assembly, cache.dir) //filepath.Join(cache.dir, fmt.Sprintf("gtf_%s.db", assembly)))
+	db := gtfsqlite.NewGtfSqliteDB(instance.dir, annotation) //   cache.dbCreator(assembly, cache.dir) //filepath.Join(cache.dir, fmt.Sprintf("gtf_%s.db", assembly)))
 
 	//cache.cacheMap[assembly] = db
 	//}
@@ -356,13 +343,9 @@ func (gdb *GenomeDB) GtfFromAssembly(assembly string) (genome.GtfDB, error) {
 	return db, nil //cache.cacheMap[assembly], nil
 }
 
-func (gdb *GenomeDB) Dir() string {
-	return gdb.dir
-}
+func Gtfs() ([]*genome.Annotation, error) {
 
-func (gdb *GenomeDB) Gtfs() ([]*genome.Annotation, error) {
-
-	rows, err := gdb.db.Query(GtfsSql)
+	rows, err := instance.db.Query(GtfsSql)
 
 	if err != nil {
 
@@ -481,16 +464,3 @@ func (gdb *GenomeDB) Gtfs() ([]*genome.Annotation, error) {
 // 		cacheMap: cacheMap,
 // 	}
 // }
-
-func InitGenomeDB(path string) *GenomeDB {
-	once.Do(func() {
-		//instance = genome.NewGeneDBCache(dir, v2.NewGeneDB)
-		instance = NewGenomeDB(path)
-	})
-
-	return instance
-}
-
-func Instance() *GenomeDB {
-	return instance
-}

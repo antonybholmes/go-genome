@@ -12,7 +12,7 @@ import (
 	"github.com/antonybholmes/go-dna"
 	dnaroutes "github.com/antonybholmes/go-dna/routes"
 	"github.com/antonybholmes/go-genome"
-	"github.com/antonybholmes/go-genome/genomedb"
+	genomedb "github.com/antonybholmes/go-genome/db"
 	"github.com/antonybholmes/go-sys/collections"
 	"github.com/antonybholmes/go-sys/log"
 	"github.com/antonybholmes/go-web"
@@ -153,7 +153,7 @@ func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 
 	promoterRegion := ParsePromoterRegion(c)
 
-	db, err := genomedb.Instance().GtfFromId(id)
+	db, err := genomedb.GtfFromId(id)
 
 	if err != nil {
 		return nil, fmt.Errorf("unable to open database for assembly %s %s", id, err)
@@ -173,7 +173,7 @@ func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 }
 
 func GtfsRoute(c *gin.Context) {
-	infos, err := genomedb.Instance().Gtfs()
+	infos, err := genomedb.Gtfs()
 
 	if err != nil {
 		c.Error(err)

@@ -242,8 +242,6 @@ func SearchForGenesByAssemblyRoute(c *gin.Context) {
 		return
 	}
 
-	//fuzzyMode := c.Query("mode") == "fuzzy"
-
 	n := web.ParseN(c, 20)
 
 	query, err := parseQuery(c, "assembly")
@@ -259,10 +257,6 @@ func SearchForGenesByAssemblyRoute(c *gin.Context) {
 		query.FeatureTypes,
 		canonical,
 		int16(n))
-
-	// if err != nil {
-	// 	return web.ErrorReq(err)
-	// }
 
 	web.MakeDataResp(c, "", &features)
 }
@@ -294,43 +288,8 @@ func GeneSearchRoute(c *gin.Context) {
 		canonical,
 		int16(n))
 
-	// if err != nil {
-	// 	return web.ErrorReq(err)
-	// }
-
 	web.MakeDataResp(c, "", &features)
 }
-
-// func WithinGenesRoute(c *gin.Context) {
-// 	locations, err := dnaroutes.ParseLocationsFromPost(c, MaxAnnotations) // dnaroutes.ParseLocationsFromPost(c)
-
-// 	if err != nil {
-// 		c.Error(err)
-// 		return
-// 	}
-
-// 	query, err := parseQuery(c, "assembly")
-
-// 	if err != nil {
-// 		c.Error(err)
-// 		return
-// 	}
-
-// 	data := make([]*genome.GenomicSearchResults, len(locations))
-
-// 	for li, location := range locations {
-// 		genes, err := query.Db.WithinGenes(location, query.Feature, query.Promoter)
-
-// 		if err != nil {
-// 			c.Error(err)
-// 			return
-// 		}
-
-// 		data[li] = genes
-// 	}
-
-// 	web.MakeDataResp(c, "", &data)
-// }
 
 // Find the n closest genes to a location
 func ClosestGeneRoute(c *gin.Context) {

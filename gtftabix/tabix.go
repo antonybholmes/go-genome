@@ -81,26 +81,6 @@ func (f *Feature) Biotype() string {
 	})
 
 	return v
-
-	// // recursively get all exons using a stack
-	// stack := []*Feature{f}
-
-	// for len(stack) > 0 {
-	// 	current := stack[len(stack)-1]
-	// 	stack = stack[:len(stack)-1]
-
-	// 	biotype := f.Attr("gene_type")
-
-	// 	if biotype != "" {
-	// 		return biotype
-	// 	}
-
-	// 	for _, child := range current.Children {
-	// 		stack = append(stack, child)
-	// 	}
-	// }
-
-	// return ""
 }
 
 // Checks if the given location overlaps with any exon of the feature.
@@ -134,27 +114,6 @@ func (f *Feature) InExon(location *dna.Location) bool {
 	})
 
 	return ok
-
-	// // recursively get all exons using a stack
-	// stack := []*Feature{f}
-
-	// for len(stack) > 0 {
-	// 	current := stack[len(stack)-1]
-	// 	stack = stack[:len(stack)-1]
-	// 	if current.Type == Exon {
-	// 		exonLoc, err := dna.NewLocation(f.Seqname, current.Start, current.End)
-	// 		if err == nil && exonLoc.Overlaps(location) {
-	// 			return true
-	// 		}
-	// 	}
-
-	// 	for _, child := range current.Children {
-	// 		stack = append(stack, child)
-
-	// 	}
-	// }
-
-	// return false
 }
 
 // Calculates the distance from the given location to the transcription start site (TSS) of the feature.
@@ -537,22 +496,3 @@ func ParseGFFAttrs(s string) map[string][]string {
 
 	return m
 }
-
-// func main() {
-// 	location, err := dna.ParseLocation("chr17:7661779-7687550")
-// 	if err != nil {
-// 		panic(err)
-// 	}
-
-// 	feats, err := QueryRegion("annotation.gtf.gz", location, "gtf")
-
-// 	if err != nil {
-// 		panic(err)
-// 	}
-
-// 	for _, f := range feats {
-// 		if f.Feature == "gene" {
-// 			fmt.Println(f.Attributes["gene_name"], f.Start, f.End)
-// 		}
-// 	}
-// }

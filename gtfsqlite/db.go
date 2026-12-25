@@ -64,19 +64,6 @@ const (
 
 	MaxGeneInfoResults int16 = 100
 
-	// const IN_PROMOTER_SQL = `SELECT id, chr, start, end, strand, gene_id, gene_name, transcript_id, start - ?
-	// 	FROM gene
-	//  	WHERE level = 2 AND gene_id = ? AND chr = ? AND ? >= stranded_start - ? AND ? <= stranded_start + ?
-	//  	ORDER BY start ASC`
-
-	//GeneFeature       string = "gene"
-	//TranscriptFeature string = "transcript"
-	//ExonFeature       string = "exon"
-
-	// GeneLevel       Level = 1
-	// TranscriptLevel Level = 2
-	// ExonLevel       Level = 3
-
 	// search within transcripts and their promoters
 
 	BasicLocationSql = `SELECT DISTINCT
@@ -360,25 +347,11 @@ func (gdb *GtfSqliteDB) OverlappingGenes(location *dna.Location,
 	var geneRows *sql.Rows
 	var err error
 
-	//levelTable := "exons"
-
-	// if strings.Contains(levels, "cds") {
-	// 	levelTable = "cds"
-	// } else if strings.Contains(levels, "utr") {
-	// 	levelTable = "utrs"
-	// } else {
-	// 	levelTable = "exons"
-	// }
-
 	stmt := BasicOverlapSql
 
 	if annotationMode {
 		stmt = OverlapSql
 	}
-
-	//stmt = strings.Replace(stmt, "<<LEVEL>>", levelTable, 1)
-
-	//log.Debug().Msgf("querying overlapping genes with sql %s", stmt)
 
 	geneRows, err = gdb.db.Query(stmt,
 		sql.Named("chr", location.Chr()),
@@ -397,27 +370,6 @@ func (gdb *GtfSqliteDB) OverlappingGenes(location *dna.Location,
 
 	return rowsToFeatures(geneRows, levels, canonicalMode, annotationMode)
 }
-
-// func (gdb *GtfSqliteDB) WithinGenes(location *dna.Location,
-// 	feature string,
-// 	prom *dna.PromoterRegion) (*genome.GenomicSearchResults, error) {
-
-// 	rows, err := gdb.db.Query(InGeneSql,
-// 		sql.Named("chr", location.Chr()),
-// 		sql.Named("mid", location.Mid()),
-// 		sql.Named("start", location.Start()),
-// 		sql.Named("end", location.End()),
-// 		sql.Named("prom5p", prom.FivePrime()),
-// 		sql.Named("prom3p", prom.ThreePrime()))
-
-// 	if err != nil {
-// 		return nil, err //fmt.Errorf("there was an error with the database query")
-// 	}
-
-// 	defer rows.Close()
-
-// 	return rowsToSearchResults(location, feature, rows, true)
-// }
 
 func (gdb *GtfSqliteDB) IntragenicFeatures(location *dna.Location,
 	levels collections.Set[genome.FeatureType],
@@ -448,21 +400,11 @@ func (gdb *GtfSqliteDB) InExon(location *dna.Location,
 
 	var count int
 
-	err := gdb.db.QueryRow(InExonSql,
+	if err := gdb.db.QueryRow(InExonSql,
 		sql.Named("transcriptId", transcriptId),
 		sql.Named("start", location.Start()),
-		sql.Named("end", location.End())).Scan(&count)
-
-	// rows, err := gdb.db.Query(InExonSql,
-	// 	sql.Named("transcriptId", transcriptId),
-	// 	sql.Named("start", location.Start()),
-	// 	sql.Named("end", location.End()),
-	// 	sql.Named("mid", location.Mid()),
-	// 	sql.Named("prom5p", prom.FivePrime()),
-	// 	sql.Named("prom3p", prom.ThreePrime()))
-
-	if err != nil {
-		return false, err //fmt.Errorf("there was an error with the database query")
+		sql.Named("end", location.End())).Scan(&count); err != nil {
+		return false, err
 	}
 
 	return count > 0, nil
@@ -741,8 +683,6 @@ func rowsToFeatures(rows *sql.Rows,
 			}
 		}
 	}
-
-	//log.Debug().Msgf("converted rows to %d features", len(ret))
 
 	return ret, nil
 }

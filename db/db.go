@@ -119,7 +119,6 @@ func Init(path string) {
 
 		instance = &GenomeDB{dir: dir, path: path, db: sys.Must(sql.Open(db.Sqlite3DB, path+db.SqliteReadOnlySuffix))}
 	})
-
 }
 
 func Genomes() ([]*db.Entity, error) {
@@ -137,9 +136,7 @@ func Genomes() ([]*db.Entity, error) {
 	for rows.Next() {
 		var genome db.Entity
 
-		err := rows.Scan(&genome.ID, &genome.PublicID, &genome.Name)
-
-		if err != nil {
+		if err := rows.Scan(&genome.ID, &genome.PublicID, &genome.Name); err != nil {
 			return nil, err
 		}
 
@@ -173,9 +170,7 @@ func Assemblies(genome string) ([]*db.Entity, error) {
 	for rows.Next() {
 		var assembly db.Entity
 
-		err := rows.Scan(&assembly.ID, &assembly.PublicID, &assembly.Name)
-
-		if err != nil {
+		if err := rows.Scan(&assembly.ID, &assembly.PublicID, &assembly.Name); err != nil {
 			return nil, err
 		}
 
@@ -197,16 +192,14 @@ func Annotation(id string) (*genome.Annotation, error) {
 
 	var annotation genome.Annotation
 
-	err := instance.db.QueryRow(AnnotationsFromIdSql, namedArgs...).Scan(
+	if err := instance.db.QueryRow(AnnotationsFromIdSql, namedArgs...).Scan(
 		&annotation.Id,
 		&annotation.PublicId,
 		&annotation.Genome,
 		&annotation.Assembly,
 		&annotation.Type,
 		&annotation.Name,
-		&annotation.Url)
-
-	if err != nil {
+		&annotation.Url); err != nil {
 		return nil, err
 	}
 
@@ -235,16 +228,14 @@ func Annotations(assembly string, annotationType string) ([]*genome.Annotation, 
 	for datasetRows.Next() {
 		var annotation genome.Annotation
 
-		err := datasetRows.Scan(
+		if err := datasetRows.Scan(
 			&annotation.Id,
 			&annotation.PublicId,
 			&annotation.Genome,
 			&annotation.Assembly,
 			&annotation.Type,
 			&annotation.Name,
-			&annotation.Url)
-
-		if err != nil {
+			&annotation.Url); err != nil {
 			return nil, err
 		}
 
@@ -257,41 +248,6 @@ func Annotations(assembly string, annotationType string) ([]*genome.Annotation, 
 
 	return ret, nil
 }
-
-// func (feature *GenomicFeature) TSS() (*dna.Location, error) {
-// 	var s int
-
-// 	if feature.Location.Strand() == "+" {
-// 		s = feature.Location.Start()
-// 	} else {
-// 		s = feature.Location.End()
-// 	}
-
-// 	return dna.NewStrandedLocation(feature.Location.Chr(), s, s, feature.Location.Strand())
-// }
-
-// func LevelToFeature(level Level) string {
-
-// 	switch level {
-// 	case TranscriptLevel:
-// 		return TranscriptFeature
-// 	case ExonLevel:
-// 		return ExonFeature
-// 	default:
-// 		return GeneFeature
-// 	}
-// }
-
-// func FeatureToLevel(feature string) Level {
-// 	switch feature {
-// 	case "t", "tran", "transcript", "2":
-// 		return TranscriptLevel
-// 	case "e", "ex", "exon", "3":
-// 		return ExonLevel
-// 	default:
-// 		return GeneLevel
-// 	}
-// }
 
 // Lookup a db using its public id
 func GtfFromId(id string) (genome.GtfDB, error) {
@@ -348,7 +304,6 @@ func Gtfs() ([]*genome.Annotation, error) {
 	rows, err := instance.db.Query(GtfsSql)
 
 	if err != nil {
-
 		return nil, err
 	}
 
@@ -359,16 +314,14 @@ func Gtfs() ([]*genome.Annotation, error) {
 	for rows.Next() {
 		var annotation genome.Annotation
 
-		err := rows.Scan(
+		if err := rows.Scan(
 			&annotation.Id,
 			&annotation.PublicId,
 			&annotation.Genome,
 			&annotation.Assembly,
 			&annotation.Type,
 			&annotation.Name,
-			&annotation.Url)
-
-		if err != nil {
+			&annotation.Url); err != nil {
 			return nil, err
 		}
 
@@ -381,86 +334,3 @@ func Gtfs() ([]*genome.Annotation, error) {
 
 	return ret, nil
 }
-
-// func NewGeneDBCache(dir string) *GenomeDB {
-// 	cacheMap := make(map[string]*GtfDBInfo)
-
-// 	files, err := os.ReadDir(dir)
-
-// 	log.Debug().Msgf("---- genedb ----")
-
-// 	if err != nil {
-// 		log.Fatal().Msgf("error opening %s", dir)
-// 	}
-
-// 	log.Debug().Msgf("caching gene databases in %s...", dir)
-
-// 	//cacheMap["hg19"] = creator("hg19", dir)
-// 	//cacheMap["grch38"] = creator("grch38", dir)
-// 	//cacheMap["mm10"] = creator("mm10", dir)
-
-// 	for _, file := range files {
-// 		basename := file.Name()
-
-// 		if strings.Contains(basename, "gencode") && strings.HasSuffix(basename, ".db") {
-
-// 			name := strings.TrimSuffix(basename, filepath.Ext(basename))
-
-// 			path := filepath.Join(dir, basename)
-
-// 			info, err := LoadGeneDBInfo(path)
-
-// 			if err != nil {
-// 				log.Error().Msgf("could not load gene database info from %s: %v", path, err)
-// 				continue
-// 			}
-
-// 			cacheMap[info.Assembly] = info
-
-// 			if info.Assembly == "grch37" {
-// 				// clone and change assembly
-// 				hg19Info := GtfDBInfo{
-// 					Id:       info.Id,
-// 					Genome:   info.Genome,
-// 					Assembly: "hg19",
-// 					Name:     info.Name,
-// 					File:     info.File,
-// 				}
-// 				cacheMap["hg19"] = &hg19Info
-// 			}
-
-// 			if info.Assembly == "grch38" {
-// 				// clone and change assembly
-// 				hg38Info := GtfDBInfo{
-// 					Id:       info.Id,
-// 					Genome:   info.Genome,
-// 					Assembly: "hg38",
-// 					Name:     info.Name,
-// 					File:     info.File,
-// 				}
-// 				cacheMap["hg38"] = &hg38Info
-// 			}
-
-// 			if info.Assembly == "grcm38" {
-// 				// clone and change assembly
-// 				mm10Info := GtfDBInfo{
-// 					Id:       info.Id,
-// 					Genome:   info.Genome,
-// 					Assembly: "mm10",
-// 					Name:     info.Name,
-// 					File:     info.File,
-// 				}
-// 				cacheMap["mm10"] = &mm10Info
-// 			}
-
-// 			log.Debug().Msgf("found gene database %s %s", name, filepath.Join(dir, basename))
-// 		}
-// 	}
-
-// 	log.Debug().Msgf("---- end ----")
-
-// 	return &GenomeDB{dir: dir,
-// 		//dbCreator: creator,
-// 		cacheMap: cacheMap,
-// 	}
-// }

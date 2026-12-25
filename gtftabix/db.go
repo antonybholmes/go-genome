@@ -128,19 +128,6 @@ func (gdb *GtfTabixDB) IntragenicFeatures(location *dna.Location,
 	return features, nil
 }
 
-// func (gdb *GtfTabixDB) WithinGenes(location *dna.Location,
-// 	feature string,
-// 	prom *dna.PromoterRegion) (*genome.GenomicSearchResults, error) {
-
-// 	roots, err := QueryRegion(gdb.file, location)
-
-// 	if err != nil {
-// 		return nil, err
-// 	}
-
-// 	return rowsToSearchResults(location, prom, roots, feature, false, true)
-// }
-
 func (gdb *GtfTabixDB) SearchByName(search string,
 	levels collections.Set[genome.FeatureType],
 	canonicalMode bool,
@@ -364,27 +351,3 @@ func toGenomicFeature(location *dna.Location,
 
 	return ret, nil
 }
-
-// func rowsToSearchResults(location *dna.Location,
-// 	prom *dna.PromoterRegion,
-// 	feats []*Feature,
-// 	levels string,
-// 	canonicalMode bool,
-// 	annotationMode bool) (*genome.GenomicSearchResults, error) {
-
-// 	// 10 seems a reasonable guess for the number of features we might see, just
-// 	// to reduce slice reallocation
-// 	features, err := toGenomicFeature(location,
-// 		prom,
-// 		feats,
-// 		levels,
-// 		canonicalMode,
-// 		annotationMode)
-
-// 	if err != nil {
-// 		log.Error().Msgf("error converting rows to features %s", err)
-// 		return nil, err
-// 	}
-
-// 	return genome.FeaturesToSearchResults(location, levels, features, annotationMode)
-// }

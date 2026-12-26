@@ -6,7 +6,6 @@ import (
 	"github.com/antonybholmes/go-dna"
 	"github.com/antonybholmes/go-genome"
 	"github.com/antonybholmes/go-sys/collections"
-	"github.com/antonybholmes/go-sys/log"
 	basemath "github.com/antonybholmes/go-sys/math"
 )
 
@@ -19,8 +18,6 @@ type (
 
 func NewGtfTabixDB(dir string, annotation *genome.Annotation) *GtfTabixDB {
 	file := filepath.Join(dir, annotation.Url)
-
-	log.Debug().Msgf("opening gene database %s", file)
 
 	return &GtfTabixDB{annotation: annotation, file: file}
 }
@@ -103,13 +100,11 @@ func (gdb *GtfTabixDB) IntragenicFeatures(location *dna.Location,
 
 	// expand region for promoter regions if provided
 	loc, err := dna.NewLocation(location.Chr(), location.Start()-maxInc, location.End()+maxInc)
-
 	if err != nil {
 		return nil, err
 	}
 
 	roots, err := QueryRegion(gdb.file, loc)
-
 	if err != nil {
 		return nil, err
 	}
@@ -190,7 +185,9 @@ func toGenomicFeature(location *dna.Location,
 			ret = append(ret, currentGene)
 
 			if annotationMode {
-				currentGene.Label = genome.MakePromLabel(currentGene.InPromoter, currentGene.InExon, currentGene.IsIntragenic)
+				currentGene.Label = genome.MakePromLabel(currentGene.InPromoter,
+					currentGene.InExon,
+					currentGene.IsIntragenic)
 			}
 
 			gid++
@@ -219,13 +216,11 @@ func toGenomicFeature(location *dna.Location,
 			}
 
 			location, err := dna.NewStrandedLocation(chr, start, end, strand)
-
 			if err != nil {
 				return nil, err
 			}
 
 			tssDist, err := feat.TssDist(location)
-
 			if err != nil {
 				return nil, err
 			}

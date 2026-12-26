@@ -246,7 +246,10 @@ func rowsToGeneInfoRecords(rows *sql.Rows,
 			(currentTranscript == nil || currentTranscript.TranscriptId != record.TranscriptId) &&
 			(!canonicalMode || record.IsCanonical) {
 
-			location, err := dna.NewStrandedLocation(record.Chr, record.TranscriptStart, record.TranscriptEnd, record.Strand)
+			location, err := dna.NewStrandedLocation(record.Chr,
+				record.TranscriptStart,
+				record.TranscriptEnd,
+				record.Strand)
 
 			if err != nil {
 				return nil, err

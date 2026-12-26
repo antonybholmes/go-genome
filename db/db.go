@@ -291,7 +291,7 @@ func GtfFromAssembly(assembly string) (genome.GtfDB, error) {
 
 	//if !ok {
 	//db := NewGeneDB(assembly, filepath.Join(cache.dir, fmt.Sprintf("%s.db", assembly)))
-	db := gtfsqlite.NewGtfSqliteDB(instance.dir, annotation) //   cache.dbCreator(assembly, cache.dir) //filepath.Join(cache.dir, fmt.Sprintf("gtf_%s.db", assembly)))
+	db := gtfsqlite.NewGtfSqliteDB(instance.dir, annotation)
 
 	//cache.cacheMap[assembly] = db
 	//}

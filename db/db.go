@@ -160,7 +160,6 @@ func Assemblies(genome string) ([]*db.Entity, error) {
 	}
 
 	rows, err := instance.db.Query(AssembliesSql, sql.Named("genome", genome))
-
 	if err != nil {
 		return nil, err
 	}

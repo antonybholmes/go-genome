@@ -100,13 +100,13 @@ var (
 		"utr":  "utrs",
 	}
 
-	FeatureLevelsAll               = collections.NewSet[FeatureType](FeatureTypeGene, FeatureTypeTranscript, FeatureTypeExon, FeatureTypeCds, FeatureTypeUtr)
-	FeatureLevelsGene              = collections.NewSet[FeatureType](FeatureTypeGene)
-	FeatureLevelsTranscript        = collections.NewSet[FeatureType](FeatureTypeTranscript)
-	FeatureLevelsExon              = collections.NewSet[FeatureType](FeatureTypeExon)
-	FeatureLevelsGeneAndTranscript = collections.NewSet[FeatureType](FeatureTypeGene, FeatureTypeTranscript)
-	FeatureLevelsGeneAndExon       = collections.NewSet[FeatureType](FeatureTypeGene, FeatureTypeExon)
-	FeatureLevelsTranscriptAndExon = collections.NewSet[FeatureType](FeatureTypeTranscript, FeatureTypeExon)
+	FeatureLevelsAll               = collections.NewSet(FeatureTypeGene, FeatureTypeTranscript, FeatureTypeExon, FeatureTypeCds, FeatureTypeUtr)
+	FeatureLevelsGene              = collections.NewSet(FeatureTypeGene)
+	FeatureLevelsTranscript        = collections.NewSet(FeatureTypeTranscript)
+	FeatureLevelsExon              = collections.NewSet(FeatureTypeExon)
+	FeatureLevelsGeneAndTranscript = collections.NewSet(FeatureTypeGene, FeatureTypeTranscript)
+	FeatureLevelsGeneAndExon       = collections.NewSet(FeatureTypeGene, FeatureTypeExon)
+	FeatureLevelsTranscriptAndExon = collections.NewSet(FeatureTypeTranscript, FeatureTypeExon)
 )
 
 func FeaturesToSearchResults(location *dna.Location,

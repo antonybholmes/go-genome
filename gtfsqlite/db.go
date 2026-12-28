@@ -15,7 +15,7 @@ import (
 
 	"github.com/antonybholmes/go-sys"
 	"github.com/antonybholmes/go-sys/db"
-	"github.com/antonybholmes/go-sys/log"
+	"github.com/antonybholmes/go-sys/env"
 )
 
 type (
@@ -324,7 +324,7 @@ const (
 func NewGtfSqliteDB(dir string, annotation *genome.Annotation) *GtfSqliteDB {
 	file := filepath.Join(dir, annotation.Url)
 
-	log.Debug().Msgf("opening gene database %s", file)
+	env.Debug().Msgf("opening gene database %s", file)
 
 	db := sys.Must(sql.Open(db.Sqlite3DB, file+db.SqliteReadOnlySuffix))
 
@@ -509,7 +509,7 @@ func rowsToFeatures(rows *sql.Rows,
 		}
 
 		if err != nil {
-			log.Error().Msgf("error reading overlapping gene rows %s", err)
+			env.Error().Msgf("error reading overlapping gene rows %s", err)
 			return nil, err
 		}
 

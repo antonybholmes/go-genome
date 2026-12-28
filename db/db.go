@@ -12,7 +12,7 @@ import (
 	"github.com/antonybholmes/go-genome/gtftabix"
 	"github.com/antonybholmes/go-sys"
 	"github.com/antonybholmes/go-sys/db"
-	"github.com/antonybholmes/go-sys/log"
+	"github.com/antonybholmes/go-sys/env"
 	webquery "github.com/antonybholmes/go-web/query"
 )
 
@@ -255,11 +255,11 @@ func GtfFromId(id string) (genome.GtfDB, error) {
 	annotation, err := Annotation(id)
 
 	if err != nil {
-		log.Debug().Msgf("Error loading annotation for id: %s, err: %s", id, err)
+		env.Debug().Msgf("Error loading annotation for id: %s, err: %s", id, err)
 		return nil, err
 	}
 
-	log.Debug().Msgf("Loading GTF for annotation: %s", annotation.PublicId)
+	env.Debug().Msgf("Loading GTF for annotation: %s", annotation.PublicId)
 
 	if strings.HasSuffix(annotation.Url, ".db") {
 		return gtfsqlite.NewGtfSqliteDB(instance.dir, annotation), nil

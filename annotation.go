@@ -7,7 +7,7 @@ import (
 	"github.com/antonybholmes/go-dna"
 
 	"github.com/antonybholmes/go-sys/collections"
-	"github.com/antonybholmes/go-sys/log"
+	"github.com/antonybholmes/go-sys/env"
 )
 
 //const ERROR_FEATURES:Features= Features{location: dna::EMPTY_STRING, level: dna::EMPTY_STRING, features: [].to_vec()};
@@ -98,7 +98,7 @@ func (annotateDb *GtfAnnotateDb) Annotate(location *dna.Location, levels collect
 	)
 
 	if err != nil {
-		log.Error().Msgf("Error within genes for location %s: %v", location, err)
+		env.Error().Msgf("Error within genes for location %s: %v", location, err)
 		return nil, err
 	}
 
@@ -108,7 +108,7 @@ func (annotateDb *GtfAnnotateDb) Annotate(location *dna.Location, levels collect
 		annotateDb.UseOfficialGenes)
 
 	if err != nil {
-		log.Error().Msgf("Error closest genes for location %s: %v", location, err)
+		env.Error().Msgf("Error closest genes for location %s: %v", location, err)
 		return nil, err
 	}
 

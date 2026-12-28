@@ -14,7 +14,7 @@ import (
 	"github.com/antonybholmes/go-genome"
 	genomedb "github.com/antonybholmes/go-genome/db"
 	"github.com/antonybholmes/go-sys/collections"
-	"github.com/antonybholmes/go-sys/log"
+	"github.com/antonybholmes/go-sys/env"
 	"github.com/antonybholmes/go-web"
 	webquery "github.com/antonybholmes/go-web/query"
 	"github.com/gin-gonic/gin"
@@ -126,8 +126,8 @@ func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 	featureTypes := ParseFeatureTypes(c)
 
 	// print full url
-	log.Debug().Msgf("Full URL: %s", c.Request.URL.String())
-	log.Debug().Msgf("Feature: %s", featureTypes)
+	env.Debug().Msgf("Full URL: %s", c.Request.URL.String())
+	env.Debug().Msgf("Feature: %s", featureTypes)
 
 	format := c.Query("format")
 
@@ -136,7 +136,7 @@ func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 		format = "json"
 	}
 
-	log.Debug().Msgf("Format: %s", format)
+	env.Debug().Msgf("Format: %s", format)
 
 	// switch c.Query("feature") {
 	// case "exon":
@@ -220,7 +220,7 @@ func OverlappingGenesRoute(c *gin.Context) {
 		ret = append(ret, &GenesResp{Location: location, Features: features})
 	}
 
-	log.Debug().Msgf("Format: %s", query.Format)
+	env.Debug().Msgf("Format: %s", query.Format)
 
 	if query.Format == "msgpack" {
 		web.MakeMsgpackResp(c, "", &ret)
@@ -399,7 +399,7 @@ func AnnotateRoute(c *gin.Context) {
 		annotations, err := annotationDb.Annotate(location, query.FeatureTypes)
 
 		if err != nil {
-			log.Error().Msgf("Error annotating location %s: %v", location, err)
+			env.Error().Msgf("Error annotating location %s: %v", location, err)
 			c.Error(err)
 			return
 		}

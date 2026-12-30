@@ -98,7 +98,6 @@ func ParseFeatureTypes(c *gin.Context) collections.Set[genome.FeatureType] {
 // Parse the standard query parameters for gene routes.
 // param is the name of the URL parameter to use for the assembly or id.
 func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
-
 	id, err := webquery.LowerCaseParam(c, param)
 	if err != nil {
 		return nil, err
@@ -112,16 +111,6 @@ func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	// // check if assembly is valid
-	// if _, ok := genomeNormMap[assembly]; !ok {
-	// 	return nil, fmt.Errorf("invalid assembly: %s", assembly)
-	// }
-
-	// // change assembly to normalized form
-	// assembly = genomeNormMap[assembly]
-
-	//dbFile := genomeToFileMap[assembly]
 
 	featureTypes := ParseFeatureTypes(c)
 
@@ -137,15 +126,6 @@ func parseQuery(c *gin.Context, param string) (*GeneQuery, error) {
 	}
 
 	env.Debug().Msgf("Format: %s", format)
-
-	// switch c.Query("feature") {
-	// case "exon":
-	// 	feature = genome.ExonLevel
-	// case "transcript":
-	// 	feature = genome.TranscriptLevel
-	// default:
-	// 	feature = genome.GeneLevel
-	// }
 
 	canonical := strings.HasPrefix(strings.ToLower(c.Query("canonical")), "t")
 
@@ -220,8 +200,6 @@ func OverlappingGenesRoute(c *gin.Context) {
 		ret = append(ret, &GenesResp{Location: location, Features: features})
 	}
 
-	env.Debug().Msgf("Format: %s", query.Format)
-
 	if query.Format == "msgpack" {
 		web.MakeMsgpackResp(c, "", &ret)
 	} else {
@@ -264,7 +242,6 @@ func SearchForGenesByAssemblyRoute(c *gin.Context) {
 // Search for genes using a specific gtf database. Preferable
 // as slightly faster lookup.
 func GeneSearchRoute(c *gin.Context) {
-
 	search := c.Query("q")
 
 	if search == "" {
@@ -343,7 +320,6 @@ func ParseBiotype(c *gin.Context) string {
 }
 
 func ParsePromoterRegion(c *gin.Context) *dna.PromoterRegion {
-
 	v := c.Query("promoter")
 
 	if v == "" {
@@ -353,13 +329,11 @@ func ParsePromoterRegion(c *gin.Context) *dna.PromoterRegion {
 	tokens := strings.Split(v, ",")
 
 	s, err := strconv.Atoi(tokens[0])
-
 	if err != nil {
 		return dna.DefaultPromoterRegion()
 	}
 
 	e, err := strconv.Atoi(tokens[1])
-
 	if err != nil {
 		return dna.DefaultPromoterRegion()
 	}
@@ -369,7 +343,6 @@ func ParsePromoterRegion(c *gin.Context) *dna.PromoterRegion {
 
 func AnnotateRoute(c *gin.Context) {
 	locations, err := dnaroutes.ParseLocationsFromPost(c, MaxAnnotations)
-
 	if err != nil {
 		c.Error(err)
 		return
